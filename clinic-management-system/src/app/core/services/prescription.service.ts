@@ -53,15 +53,19 @@ export class PrescriptionService {
   constructor(private readonly http: HttpClient) {}
 
   listForPatient(patientId: string): Prescription[] {
-    this.http.get<Prescription[]>(`${this.apiUrl}/patient/${patientId}`).subscribe({
-      next: (list) => { this.cachedPatient = list; }
+    this.http.get<Prescription[]>(`${this.apiUrl}/patient`).subscribe({
+      next: (list) => { 
+        this.cachedPatient = list;
+      }
     });
     return this.cachedPatient;
   }
 
   listForDoctor(doctorId: string): Prescription[] {
-    this.http.get<Prescription[]>(`${this.apiUrl}/doctor/${doctorId}`).subscribe({
-      next: (list) => { this.cachedDoctor = list; }
+    this.http.get<Prescription[]>(`${this.apiUrl}/doctor`).subscribe({
+      next: (list) => { 
+        this.cachedDoctor = list;
+      }
     });
     return this.cachedDoctor;
   }
@@ -131,14 +135,14 @@ export class PrescriptionService {
 
   async loadForPatient(patientId: string): Promise<Prescription[]> {
     try {
-      this.cachedPatient = await firstValueFrom(this.http.get<Prescription[]>(`${this.apiUrl}/patient/${patientId}`));
+      this.cachedPatient = await firstValueFrom(this.http.get<Prescription[]>(`${this.apiUrl}/patient`));
     } catch { this.cachedPatient = []; }
     return this.cachedPatient;
   }
 
   async loadForDoctor(doctorId: string): Promise<Prescription[]> {
     try {
-      this.cachedDoctor = await firstValueFrom(this.http.get<Prescription[]>(`${this.apiUrl}/doctor/${doctorId}`));
+      this.cachedDoctor = await firstValueFrom(this.http.get<Prescription[]>(`${this.apiUrl}/doctor`));
     } catch { this.cachedDoctor = []; }
     return this.cachedDoctor;
   }

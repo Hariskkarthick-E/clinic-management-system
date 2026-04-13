@@ -113,9 +113,14 @@ export class AppointmentService {
 
   async loadDoctorRequests(): Promise<Appointment[]> {
     try {
-      this.cachedDoctor = await firstValueFrom(this.http.get<Appointment[]>(`${this.apiUrl}/doctor/requests`));
-    } catch { this.cachedDoctor = []; }
-    return this.cachedDoctor;
+      const list = await firstValueFrom(this.http.get<Appointment[]>(`${this.apiUrl}/doctor/requests`));
+      this.cachedDoctor = list || [];
+      return this.cachedDoctor;
+    } catch (err) {
+      console.error('Failed to load doctor requests', err);
+      this.cachedDoctor = [];
+      return [];
+    }
   }
 
   private _loadPatient(): void {
