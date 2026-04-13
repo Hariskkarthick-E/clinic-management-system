@@ -1,0 +1,82 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">DC</div>
+      <div class="brand-text">
+        <div class="name">Digital Clinic</div>
+        <div class="meta">Doctor Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/doctor/today" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2v2M17 2v2M3 8h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        Today’s Appointments
+      </a>
+      <a routerLink="/doctor/requests" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Appointment Requests
+      </a>
+      <a routerLink="/doctor/appointments" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2v2M17 2v2M3 8h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        Appointments
+      </a>
+      <a routerLink="/doctor/records" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h7l3 3v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="2"/><path d="M8.5 12h7M8.5 15h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Consultation Records
+      </a>
+      <a routerLink="/doctor/access-requests" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3 4 7v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V7l-8-4Z" stroke="currentColor" stroke-width="2"/><path d="M10.5 12.5 11.8 14l3.7-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Patient Access Requests
+      </a>
+      <a routerLink="/doctor/notifications" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 17h12l-1-2v-5a5 5 0 0 0-10 0v5l-1 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 17a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Notifications
+      </a>
+      <a routerLink="/doctor/earnings" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 7.5c0-1.9-1.8-3.5-5-3.5S7 5.1 7 7.5 8.8 11 12 11s5 1.1 5 3.5S15.2 18 12 18s-5-1.1-5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Earnings
+      </a>
+      <a routerLink="/doctor/profile" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        Profile
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="left">
+        <div class="title">Doctor Portal</div>
+        <div class="subtitle">City: {{ selectedCity }}</div>
+      </div>
+      <div class="right">
+        <a class="icon-btn" routerLink="/doctor/notifications" title="Notifications">
+          Notifications
+          <span *ngIf="unreadNotifications > 0" class="badge">{{ unreadNotifications }}</span>
+        </a>
+        <button type="button" class="btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

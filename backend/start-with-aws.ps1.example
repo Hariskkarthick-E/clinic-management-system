@@ -1,0 +1,18 @@
+# start-with-aws.ps1.example
+# Copy this to start-with-aws.ps1 and fill in your details
+# Run in PowerShell: .\start-with-aws.ps1
+
+# Supabase DB
+$env:DB_URL="jdbc:postgresql://your-host:port/postgres?sslmode=require"
+$env:DB_USER="your-user"
+$env:DB_PASSWORD="your-password"
+$env:JWT_SECRET="your-64-char-secret"
+
+# AWS S3
+$env:AWS_ACCESS_KEY="YOUR_KEY"
+$env:AWS_SECRET_KEY="YOUR_SECRET"
+$env:AWS_S3_BUCKET="your-bucket-name"
+$env:AWS_REGION="your-region"
+
+Write-Host "Starting with AWS S3 connected..." -ForegroundColor Yellow
+mvn spring-boot:run

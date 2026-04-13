@@ -1,0 +1,81 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2 class="title">Search Doctors</h2>
+      <p class="subtitle">Filter, sort and discover doctors in your selected city.</p>
+    </div>
+  </div>
+
+  <div class="filters">
+    <div class="field">
+      <label>Search</label>
+      <input [(ngModel)]="query" (ngModelChange)="apply()" placeholder="Name, specialization, address..." />
+    </div>
+
+    <div class="field">
+      <label>Specialization</label>
+      <select [(ngModel)]="specialization" (ngModelChange)="apply()">
+        <option value="">All</option>
+        <option *ngFor="let s of specializations" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Max Fee</label>
+      <input
+        type="number"
+        [(ngModel)]="maxFee"
+        (ngModelChange)="apply()"
+        placeholder="e.g. 700"
+        min="0"
+      />
+    </div>
+
+    <div class="field">
+      <label>Sort By</label>
+      <select [(ngModel)]="sortBy" (ngModelChange)="apply()">
+        <option value="rating_high">Rating (high to low)</option>
+        <option value="price_low">Price (low to high)</option>
+        <option value="price_high">Price (high to low)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let d of filtered">
+      <div class="top">
+        <div>
+          <div class="name">{{ d.name }}</div>
+          <div class="spec">{{ d.specialization }}</div>
+        </div>
+        <div class="rating">{{ d.rating | number:'1.1-1' }}★</div>
+      </div>
+
+      <div class="row">
+        <div class="label">Timings</div>
+        <div class="value">{{ d.timings }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Fee</div>
+        <div class="value">₹{{ d.fee }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Hospital / Clinic</div>
+        <div class="value">{{ d.hospitalName }}</div>
+      </div>
+      <div class="row">
+        <div class="label">Address</div>
+        <div class="value">{{ d.clinicAddress }}</div>
+      </div>
+
+      <div class="actions">
+        <a class="btn secondary" [href]="getMapsUrl(d)" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn" [routerLink]="['/patient/book', d.id]">Book</a>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="filtered.length === 0">
+      No doctors found with the selected filters.
+    </div>
+  </div>
+</div>

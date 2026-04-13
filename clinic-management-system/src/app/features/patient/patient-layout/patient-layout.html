@@ -1,0 +1,76 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">DC</div>
+      <div class="brand-text">
+        <div class="name">Digital Clinic</div>
+        <div class="meta">Patient Portal</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/patient/search-doctors" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.5 18a7.5 7.5 0 1 1 7.5-7.5A7.5 7.5 0 0 1 10.5 18Z" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Search Doctors
+      </a>
+      <a routerLink="/patient/appointments" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 2v2M17 2v2M3 8h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 5h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        Appointments
+      </a>
+      <a routerLink="/patient/medical-history" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h13v16H7" stroke="currentColor" stroke-width="2"/><path d="M7 7H4v14h3" stroke="currentColor" stroke-width="2"/><path d="M10 9h7M10 12h7M10 15h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Medical History
+      </a>
+      <a routerLink="/patient/prescriptions" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 3h10a3 3 0 0 1 3 3v15H4V6a3 3 0 0 1 3-3Z" stroke="currentColor" stroke-width="2"/><path d="M9 11h6M12 8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Prescriptions
+      </a>
+      <a routerLink="/patient/notifications" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 17h12l-1-2v-5a5 5 0 0 0-10 0v5l-1 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 17a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Notifications
+      </a>
+      <a routerLink="/patient/payments" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h18v10H3V7Z" stroke="currentColor" stroke-width="2"/><path d="M6 10h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 14h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        Payments
+      </a>
+      <a routerLink="/patient/profile" routerLinkActive="active">
+        <span class="nav-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        Profile
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="left">
+        <div class="title">Patient Portal</div>
+        <div class="subtitle">City: {{ selectedCity }}</div>
+      </div>
+      <div class="right">
+        <a class="icon-btn" routerLink="/patient/notifications" title="Notifications">
+          Notifications
+          <span *ngIf="unreadNotifications > 0" class="badge">{{ unreadNotifications }}</span>
+        </a>
+        <button type="button" class="btn" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <router-outlet />
+    </div>
+  </div>
+</div>

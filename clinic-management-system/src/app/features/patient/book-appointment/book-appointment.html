@@ -1,0 +1,45 @@
+<div class="page" *ngIf="doctor as d">
+  <div class="head">
+    <div>
+      <h2 class="title">Book Appointment</h2>
+      <p class="subtitle">{{ d.name }} • {{ d.specialization }} • {{ d.hospitalName }} • ₹{{ d.fee }}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div class="field">
+        <label>Service</label>
+        <ng-select [(ngModel)]="serviceId" [items]="services" bindLabel="name" bindValue="id" [clearable]="false" [searchable]="false" appendTo="body">
+        </ng-select>
+      </div>
+
+      <div class="field">
+        <label>Time Slot</label>
+        <ng-select [(ngModel)]="slotIso" [items]="slots" bindLabel="label" bindValue="iso" [clearable]="false" [searchable]="false" appendTo="body">
+        </ng-select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="meta">
+        <div class="k">Hospital / Clinic</div>
+        <div class="v">{{ d.hospitalName }}</div>
+      </div>
+      <div class="meta">
+        <div class="k">Address</div>
+        <div class="v">{{ d.clinicAddress }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="submit()">Request Appointment</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!doctor" class="empty">
+  Unable to load doctor.
+</div>

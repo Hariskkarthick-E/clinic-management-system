@@ -1,0 +1,128 @@
+ .appointment-list {
+   padding: 1rem;
+
+   h2 {
+     color: #333;
+     margin-bottom: 1rem;
+   }
+
+   p {
+     color: #666;
+   }
+ }
+
+ .head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 0.75rem;
+ }
+
+ .filters {
+   display: flex;
+   gap: 0.5rem;
+   margin-top: 0.75rem;
+ }
+
+ .chip {
+   border: 1px solid #e5e7eb;
+   background: #fff;
+   color: #111827;
+   font-weight: 800;
+   border-radius: 999px;
+   padding: 0.4rem 0.75rem;
+   cursor: pointer;
+ }
+
+ .chip.active {
+   background: #eff6ff;
+   border-color: #bfdbfe;
+   color: #1d4ed8;
+ }
+
+ .btn {
+   border: 0;
+   background: #2563eb;
+   color: #fff;
+   font-weight: 800;
+   border-radius: 12px;
+   padding: 0.55rem 0.85rem;
+   cursor: pointer;
+ }
+
+ .btn.secondary {
+   background: #fff;
+   color: #111827;
+   border: 1px solid #e5e7eb;
+ }
+
+ .btn:disabled {
+   opacity: 0.6;
+   cursor: not-allowed;
+ }
+
+ .card {
+   background: #fff;
+   border: 1px solid #e5e7eb;
+   border-radius: 16px;
+   padding: 1rem;
+ }
+
+ .table {
+   margin-top: 0.75rem;
+   background: #fff;
+   border: 1px solid #e5e7eb;
+   border-radius: 16px;
+   overflow: hidden;
+ }
+
+ .thead {
+   display: grid;
+   grid-template-columns: 1.4fr 1.2fr 1.2fr 0.9fr 1.1fr;
+   gap: 0.75rem;
+   padding: 0.85rem 1rem;
+   background: #f9fafb;
+   font-weight: 800;
+   color: #111827;
+ }
+
+ .trow {
+   display: grid;
+   grid-template-columns: 1.4fr 1.2fr 1.2fr 0.9fr 1.1fr;
+   gap: 0.75rem;
+   padding: 0.85rem 1rem;
+   border-top: 1px solid #f1f5f9;
+   align-items: center;
+ }
+
+ .strong {
+   font-weight: 800;
+   color: #111827;
+ }
+
+ .muted2 {
+   color: #6b7280;
+   font-size: 0.9rem;
+ }
+
+ .actions {
+   display: flex;
+   justify-content: flex-end;
+   gap: 0.5rem;
+   flex-wrap: wrap;
+ }
+
+ .badge {
+   display: inline-flex;
+   align-items: center;
+   padding: 0.25rem 0.5rem;
+   border-radius: 999px;
+   border: 1px solid #e5e7eb;
+   font-weight: 800;
+   font-size: 0.78rem;
+ }
+
+ .badge.req { background: #fef3c7; border-color: #fde68a; }
+ .badge.acc { background: #dbeafe; border-color: #bfdbfe; }
+ .badge.rej { background: #fee2e2; border-color: #fecaca; }
+ .badge.com { background: #dcfce7; border-color: #bbf7d0; }

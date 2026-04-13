@@ -1,0 +1,117 @@
+<div class="page">
+  <div class="header">
+    <div>
+      <h2 class="title">Create Prescription</h2>
+      <p class="subtitle" *ngIf="appointment as a">
+        {{ a.patientName }} • {{ a.serviceName }} • {{ a.slotIso | date:'medium' }}
+      </p>
+    </div>
+    <a class="link" routerLink="/doctor/appointments">Back</a>
+  </div>
+
+  <div class="card" *ngIf="appointment; else missing">
+    <div class="section">
+      <h3 class="h">Prescription Header</h3>
+      <div class="grid">
+        <div class="field">
+          <label>Clinic name</label>
+          <input [(ngModel)]="clinicName" [disabled]="true" />
+        </div>
+        <div class="field">
+          <label>Doctor registration no</label>
+          <input [(ngModel)]="doctorRegistrationNo" />
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 class="h">Patient Details</h3>
+      <div class="grid">
+        <div class="field">
+          <label>Patient name</label>
+          <input [(ngModel)]="patientName" />
+        </div>
+        <div class="field">
+          <label>Age</label>
+          <input type="number" [(ngModel)]="age" />
+        </div>
+        <div class="field">
+          <label>Weight (kg)</label>
+          <input type="number" [(ngModel)]="weight" />
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select [(ngModel)]="gender">
+            <option value="MALE">Male</option>
+            <option value="FEMALE">Female</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="row">
+        <h3 class="h">Medicine Table</h3>
+        <button type="button" class="btn secondary" (click)="addMedicine()">Add medicine</button>
+      </div>
+
+      <div class="table">
+        <div class="thead">
+          <div>Tablet</div>
+          <div class="center">Breakfast</div>
+          <div class="center">Lunch</div>
+          <div class="center">Dinner</div>
+          <div>Food</div>
+          <div class="center">Days</div>
+          <div></div>
+        </div>
+
+        <div class="trow" *ngFor="let m of medicines">
+          <div><input [(ngModel)]="m.tabletName" placeholder="Tablet name" /></div>
+          <div class="center"><input type="checkbox" [(ngModel)]="m.breakfast" /></div>
+          <div class="center"><input type="checkbox" [(ngModel)]="m.lunch" /></div>
+          <div class="center"><input type="checkbox" [(ngModel)]="m.dinner" /></div>
+          <div>
+            <select [(ngModel)]="m.foodInstruction">
+              <option value="BEFORE_FOOD">Before food</option>
+              <option value="AFTER_FOOD">After food</option>
+            </select>
+          </div>
+          <div class="center"><input type="number" [(ngModel)]="m.durationDays" min="1" /></div>
+          <div class="center">
+            <button type="button" class="icon" (click)="removeMedicine(m.id)" title="Remove">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 class="h">Diagnosis & Notes</h3>
+      <div class="grid">
+        <div class="field full">
+          <label>Diagnosis</label>
+          <textarea rows="3" [(ngModel)]="diagnosis"></textarea>
+        </div>
+        <div class="field full">
+          <label>Test recommendations (optional)</label>
+          <textarea rows="2" [(ngModel)]="testRecommendations"></textarea>
+        </div>
+        <div class="field full">
+          <label>Doctor advice</label>
+          <textarea rows="3" [(ngModel)]="doctorAdvice"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+    <div class="actions">
+      <button type="button" class="btn" (click)="save()">{{ existingId ? 'Update Prescription' : 'Save Prescription' }}</button>
+    </div>
+  </div>
+
+  <ng-template #missing>
+    <div class="empty">Appointment not found.</div>
+  </ng-template>
+</div>

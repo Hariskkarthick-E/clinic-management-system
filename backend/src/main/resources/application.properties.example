@@ -1,0 +1,25 @@
+# Supabase PostgreSQL
+spring.datasource.url=jdbc:postgresql://your-host:your-port/postgres?sslmode=require&prepareThreshold=0
+spring.datasource.username=your-username
+spring.datasource.password=your-password
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# JWT
+jwt.secret=${JWT_SECRET:your_64_char_secret_key_here}
+jwt.expiration=${JWT_EXPIRATION:86400000}
+
+# Server
+server.port=8081
+
+# AWS S3
+aws.s3.bucket=${AWS_S3_BUCKET:your-bucket-name}
+aws.s3.region=${AWS_REGION:your-region}
+aws.access.key=${AWS_ACCESS_KEY:}
+aws.secret.key=${AWS_SECRET_KEY:}
+
+# Seeding
+app.seed-data=true

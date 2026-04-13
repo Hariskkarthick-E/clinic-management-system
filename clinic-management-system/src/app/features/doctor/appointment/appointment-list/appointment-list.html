@@ -1,0 +1,68 @@
+<div class="appointment-list">
+  <div class="head">
+    <h2>Appointments</h2>
+    <button type="button" class="btn secondary" (click)="refresh()">Refresh</button>
+  </div>
+
+  <div class="filters">
+    <button type="button" class="chip" [class.active]="filter==='UPCOMING'" (click)="setFilter('UPCOMING')">Upcoming</button>
+    <button type="button" class="chip" [class.active]="filter==='TODAY'" (click)="setFilter('TODAY')">Today</button>
+    <button type="button" class="chip" [class.active]="filter==='ALL'" (click)="setFilter('ALL')">All</button>
+  </div>
+
+  <div class="card" *ngIf="filteredAppointments.length === 0">
+    No appointments yet.
+  </div>
+
+  <div class="table" *ngIf="filteredAppointments.length > 0">
+    <div class="thead">
+      <div>Patient</div>
+      <div>Service</div>
+      <div>Slot</div>
+      <div>Status</div>
+      <div>Actions</div>
+    </div>
+    <div class="trow" *ngFor="let a of filteredAppointments">
+      <div>
+        <div class="strong">{{ a.patientName }}</div>
+        <div class="muted2">{{ a.city }}</div>
+      </div>
+      <div>{{ a.serviceName }}</div>
+      <div>
+        <div>{{ a.slotIso | date:'medium' }}</div>
+        <div class="muted2">End: {{ getEndIso(a) | date:'shortTime' }}</div>
+      </div>
+      <div>
+        <span class="badge" [class.req]="a.status==='REQUESTED'" [class.acc]="a.status==='ACCEPTED'" [class.rej]="a.status==='REJECTED'" [class.com]="a.status==='COMPLETED'">
+          {{ a.status }}
+        </span>
+      </div>
+      <div class="actions">
+        <a
+          *ngIf="canOpenPrescription(a)"
+          class="btn secondary"
+          [routerLink]="['/doctor/prescriptions/create', a.id]"
+        >
+          {{ prescriptionActionLabel(a) }}
+        </a>
+
+        <a
+          *ngIf="getPrescriptionId(a.id)"
+          class="btn secondary"
+          [routerLink]="['/doctor/prescriptions', getPrescriptionId(a.id)]"
+        >
+          View Prescription
+        </a>
+
+        <button
+          type="button"
+          class="btn"
+          (click)="markCompleted(a)"
+          [disabled]="a.status !== 'ACCEPTED' || isAfterEnd(a)"
+        >
+          Mark Completed
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

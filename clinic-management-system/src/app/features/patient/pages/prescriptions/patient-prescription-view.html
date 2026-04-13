@@ -1,0 +1,68 @@
+<div class="page" *ngIf="prescription as p; else missing">
+  <div class="actions no-print">
+    <a class="btn secondary" routerLink="/patient/prescriptions">Back</a>
+    <button class="btn" type="button" (click)="print()">Download PDF</button>
+  </div>
+
+  <div class="paper">
+    <div class="top">
+      <div>
+        <div class="clinic">{{ p.hospitalName || p.clinicName }}</div>
+        <div class="doc">Dr: {{ p.doctorName }} • Reg: {{ p.doctorRegistrationNo }}</div>
+      </div>
+      <div class="date">{{ p.createdAtIso | date: 'mediumDate' }}</div>
+    </div>
+
+    <div class="patient">
+      <div><span class="k">Patient:</span> {{ p.patientName }}</div>
+      <div><span class="k">Age:</span> {{ p.age }}</div>
+      <div><span class="k">Weight:</span> {{ p.weight }} kg</div>
+      <div><span class="k">Gender:</span> {{ p.gender }}</div>
+    </div>
+
+    <div class="block">
+      <div class="h">Medicines</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Tablet</th>
+            <th>Breakfast</th>
+            <th>Lunch</th>
+            <th>Dinner</th>
+            <th>Food</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of p.medicines">
+            <td>{{ m.tabletName }}</td>
+            <td>{{ m.breakfast ? 'Yes' : 'No' }}</td>
+            <td>{{ m.lunch ? 'Yes' : 'No' }}</td>
+            <td>{{ m.dinner ? 'Yes' : 'No' }}</td>
+            <td>{{ m.foodInstruction === 'BEFORE_FOOD' ? 'Before food' : 'After food' }}</td>
+            <td>{{ m.durationDays }} days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="h">Diagnosis</div>
+      <div class="text">{{ p.diagnosis }}</div>
+    </div>
+
+    <div class="block" *ngIf="p.testRecommendations">
+      <div class="h">Tests</div>
+      <div class="text">{{ p.testRecommendations }}</div>
+    </div>
+
+    <div class="block">
+      <div class="h">Doctor Advice</div>
+      <div class="text">{{ p.doctorAdvice }}</div>
+    </div>
+  </div>
+</div>
+
+<ng-template #missing>
+  <div class="empty">Prescription not found.</div>
+</ng-template>

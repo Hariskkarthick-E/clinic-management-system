@@ -1,0 +1,134 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: #6b7280;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  overflow: visible !important;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  overflow: visible !important;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: visible !important;
+  position: relative;
+}
+
+label {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+ng-select {
+  width: 100%;
+  font-family: inherit;
+}
+
+::ng-deep .ng-select.ng-select-opened .ng-select-container {
+  z-index: 1001;
+}
+
+::ng-deep .ng-select .ng-select-container {
+  border: 1px solid #e5e7eb !important;
+  border-radius: 12px !important;
+  padding: 0.2rem 0.4rem !important;
+  min-height: 42px !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .ng-select.ng-select-focused .ng-select-container {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12) !important;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.meta {
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 0.75rem;
+}
+
+.k {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.v {
+  color: #111827;
+  font-weight: 700;
+  margin-top: 0.2rem;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
+.error {
+  margin-top: 0.75rem;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 2rem;
+  background: #fff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+}
+
+@media (max-width: 700px) {
+
+  .grid,
+  .row {
+    grid-template-columns: 1fr;
+  }
+}
