@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { City } from './city.service';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 export type AppointmentStatus = 'REQUESTED' | 'ACCEPTED' | 'REJECTED' | 'COMPLETED';
@@ -52,25 +52,22 @@ export class AppointmentService {
     return this.cachedDoctor.filter((a) => a.status === 'REQUESTED');
   }
 
-  createRequest(input: Omit<Appointment, 'id' | 'status' | 'createdAtIso'>): Appointment {
-    const placeholder: Appointment = {
-      ...input,
-      id: `apt_pending_${Date.now()}`,
-      status: 'REQUESTED',
-      createdAtIso: new Date().toISOString()
+  createRequest(input: Omit<Appointment, 'id' | 'status' | 'createdAtIso'>): Observable<Appointment> {
+    // Convert IDs to numbers for the backend (Long types)
+    const payload = {
+      city: input.city,
+      doctorId: Number(input.doctorId),
+      doctorName: input.doctorName,
+      hospitalName: input.hospitalName,
+      specialization: input.specialization,
+      serviceId: Number(input.serviceId),
+      serviceName: input.serviceName,
+      slotIso: input.slotIso,
+      endIso: input.endIso
     };
 
-    // Fire async API call
-    this.http.post<Appointment>(this.apiUrl, input).subscribe({
-      next: (res) => {
-        const idx = this.cachedPatient.findIndex((a) => a.id === placeholder.id);
-        if (idx >= 0) this.cachedPatient[idx] = res;
-        else this.cachedPatient.unshift(res);
-      }
-    });
-
-    this.cachedPatient.unshift(placeholder);
-    return placeholder;
+    console.log('Posting Appointment Request:', payload);
+    return this.http.post<Appointment>(this.apiUrl, payload);
   }
 
   updateStatus(id: string, status: AppointmentStatus): Appointment | null {

@@ -45,7 +45,7 @@ public class DoctorService {
     }
 
     private DoctorResponse toResponse(Doctor d) {
-        String doctorId = (d.getUser() != null) ? String.valueOf(d.getUser().getId()) : String.valueOf(d.getId());
+        String doctorId = String.valueOf(d.getId());
         return DoctorResponse.builder()
                 .id(doctorId)
                 .name(d.getName())

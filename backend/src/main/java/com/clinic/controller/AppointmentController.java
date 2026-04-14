@@ -24,8 +24,10 @@ public class AppointmentController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@AuthenticationPrincipal User user, @Valid @RequestBody CreateAppointmentRequest req) {
-        if (user == null) return ResponseEntity.status(401).build();
+    public ResponseEntity<?> create(@AuthenticationPrincipal User user,
+            @Valid @RequestBody CreateAppointmentRequest req) {
+        if (user == null)
+            return ResponseEntity.status(401).build();
         try {
             AppointmentResponse res = service.createRequest(req, user.getId(), user.getName());
             return ResponseEntity.ok(res);
@@ -36,7 +38,8 @@ public class AppointmentController {
 
     @GetMapping("/patient")
     public ResponseEntity<List<AppointmentResponse>> patient(@AuthenticationPrincipal User user) {
-        if (user == null) return ResponseEntity.status(401).build();
+        if (user == null)
+            return ResponseEntity.status(401).build();
         return ResponseEntity.ok(service.getForPatient(user.getId()));
     }
 

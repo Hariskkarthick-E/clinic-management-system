@@ -5,6 +5,7 @@ import com.clinic.dto.CreateAppointmentRequest;
 import com.clinic.entity.Appointment;
 import com.clinic.entity.AppointmentStatus;
 import com.clinic.repository.AppointmentRepository;
+import com.clinic.repository.DoctorRepository;
 import org.springframework.stereotype.Service;
 
 import org.springframework.transaction.annotation.Transactional;
@@ -17,9 +18,11 @@ import java.util.Optional;
 public class AppointmentService {
 
     private final AppointmentRepository repo;
+    private final DoctorRepository doctorRepo;
 
-    public AppointmentService(AppointmentRepository repo) {
+    public AppointmentService(AppointmentRepository repo, DoctorRepository doctorRepo) {
         this.repo = repo;
+        this.doctorRepo = doctorRepo;
     }
 
     public AppointmentResponse createRequest(CreateAppointmentRequest req, Long patientId, String patientName) {
@@ -58,16 +61,22 @@ public class AppointmentService {
     }
 
     @Transactional(readOnly = true)
-    public List<AppointmentResponse> getDoctorAppointments(Long doctorId) {
-        return repo.findByDoctorIdOrderByCreatedAtDesc(doctorId)
+    public List<AppointmentResponse> getDoctorAppointments(Long userId) {
+        Optional<com.clinic.entity.Doctor> doc = doctorRepo.findByUserId(userId);
+        if (doc.isEmpty()) return List.of();
+        
+        return repo.findByDoctorIdOrderByCreatedAtDesc(doc.get().getId())
                 .stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     @Transactional(readOnly = true)
-    public List<AppointmentResponse> getDoctorRequests(Long doctorId) {
-        return repo.findByDoctorIdAndStatus(doctorId, AppointmentStatus.REQUESTED).stream()
+    public List<AppointmentResponse> getDoctorRequests(Long userId) {
+        Optional<com.clinic.entity.Doctor> doc = doctorRepo.findByUserId(userId);
+        if (doc.isEmpty()) return List.of();
+
+        return repo.findByDoctorIdAndStatus(doc.get().getId(), AppointmentStatus.REQUESTED).stream()
                 .map(this::toResponse)
                 .toList();
     }

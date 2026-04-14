@@ -93,23 +93,28 @@ export class BookAppointment implements OnInit {
         serviceName: service.name,
         slotIso: this.slotIso,
         endIso
+      }).subscribe({
+        next: () => {
+          this.notifications.create({
+            userId: this.doctor!.id,
+            type: 'APPOINTMENT_REQUESTED',
+            title: 'New appointment request',
+            message: `${user.name} requested ${service.name} on ${new Date(this.slotIso).toLocaleString()}.`,
+            meta: { patientId: user.id, doctorId: this.doctor!.id }
+          });
+          void this.router.navigateByUrl('/patient/appointments');
+        },
+        error: (err) => {
+          this.error = err?.error?.message ?? 'Unable to book this slot. Please try again.';
+          this.slots = this.buildSlots();
+          this.slotIso = this.slots[0]?.iso ?? '';
+        }
       });
     } catch (e) {
       this.error = e instanceof Error ? e.message : 'Unable to book this slot.';
       this.slots = this.buildSlots();
       this.slotIso = this.slots[0]?.iso ?? '';
-      return;
     }
-
-    this.notifications.create({
-      userId: this.doctor.id,
-      type: 'APPOINTMENT_REQUESTED',
-      title: 'New appointment request',
-      message: `${user.name} requested ${service.name} on ${new Date(this.slotIso).toLocaleString()}.`,
-      meta: { patientId: user.id, doctorId: this.doctor.id }
-    });
-
-    void this.router.navigateByUrl('/patient/appointments');
   }
 
   private buildSlots(): Array<{ label: string; iso: string }> {
